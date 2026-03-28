@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #fff5f7;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; /* Запрещаем скролл, всё будет само */
+            color: #590d22;
+        }
+
+        /* Анимированный фон */
+        #bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        .bg-symbol {
+            position: absolute;
+            color: rgba(255, 179, 193, 0.5);
+            animation: floatBackground infinite linear;
+        }
+
+        @keyframes floatBackground {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Кнопка Старта */
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s;
+        }
+
+        .start-btn {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .start-btn:hover { transform: scale(1.1); }
+
+        /* Контейнер для сцен */
+        .scene-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .scene {
+            position: absolute;
+            display: none; /* Скрыты по умолчанию */
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .scene.active {
+            display: flex;
+            animation: sceneIn 1.5s forwards;
+        }
+
+        @keyframes sceneIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scene.fade-out {
+            animation: sceneOut 1.5s forwards;
+        }
+
+        @keyframes sceneOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-30px); }
+        }
+
+        /* Стили фото */
+        .photo-wrap {
+            width: 300px; height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 8px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .photo-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .circle { border-radius: 50%; }
+
+        h2 { font-size: 2rem; color: #ff4d6d; margin: 0; }
+        p { font-size: 1.3rem; margin-top: 10px; font-style: italic; }
+
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay">
+        <button class="start-btn" onclick="startMagic()">❤</button>
+    </div>
+
+    <div id="bg-animation"></div>
+
+    <div class="scene-container">
+        <!-- Сцена 1 -->
+        <div class="scene" id="scene1">
+            <div class="photo-wrap circle">
+                <img src="image.png" alt="фото 1">
+            </div>
+            <h2>Ұлданай Берікқызы!</h2>
+            
+        </div>
+
+        <!-- Сцена 2 -->
+        <div class="scene" id="scene2">
+            <div class="photo-wrap">
+                <img src="image2.png" alt="фото 2">
+            </div>
+            <p>Перзентісің гүлім</p>
+        </div>
+
+        <!-- Сцена 3 -->
+        <div class="scene" id="scene3">
+            <div class="photo-wrap">
+                <img src="image3.png" alt="фото 3">
+            </div>
+            <p>Яссаидың жырын</p>
+            <p>Тудырған ұлы өлкенің</p>
+        </div>
+
+        <!-- Сцена 4 -->
+        <div class="scene" id="scene4">
+            <div class="photo-wrap">
+                <img src="image4.png" alt="фото 4">
+            </div>
+            <p>Аямашы құрбыңнан көркемім</p>
+            <p>Жүрегіңнің бар нұрын.</p>
+        </div>
+
+        <!-- Сцена 5 -->
+        <div class="scene" id="scene5">
+            <div class="photo-wrap">
+                <img src="WhatsApp Image 2026-03-28 at 20.47.59.jpeg" alt="фото 5">
+            </div>
+            <h2>Жанарыңда сенің</h2>
+            <p>Жатыр екен менің</p>
+            <p>Тағдырым ❤</p>
+        </div>
+    </div>
+
+    <script>
+        // Создание летающих сердечек
+        function createBackground() {
+            const bg = document.getElementById('bg-animation');
+            const symbols = ['❤', '❣', '14', '∞', 'LOVE'];
+            for (let i = 0; i < 40; i++) {
+                const span = document.createElement('span');
+                span.classList.add('bg-symbol');
+                span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.fontSize = Math.random() * 25 + 10 + 'px';
+                span.style.animationDuration = Math.random() * 10 + 8 + 's';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                bg.appendChild(span);
+            }
+        }
+        createBackground();
+
+        // Логика переключения сцен
+        let currentScene = 1;
+        const totalScenes = 5;
+
+        function startMagic() {
+            // Скрываем оверлей
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+                showScene(1);
+            }, 1000);
+        }
+
+        function showScene(num) {
+            const scene = document.getElementById('scene' + num);
+            scene.classList.add('active');
+
+            // Время показа одной сцены (5000 мс = 5 секунд)
+            setTimeout(() => {
+                if (num < totalScenes) {
+                    scene.classList.remove('active');
+                    scene.classList.add('fade-out');
+                    
+                    setTimeout(() => {
+                        scene.style.display = 'none';
+                        showScene(num + 1);
+                    }, 1500); // время на исчезновение
+                }
+            }, 4000); 
+        }
+    </script>
+</body>
+</html>
