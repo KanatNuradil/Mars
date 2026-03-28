@@ -25,6 +25,8 @@
         .bg-symbol {
             position: absolute;
             color: rgba(255, 179, 193, 0.5);
+            user-select: none;
+            pointer-events: none;
             animation: floatBackground infinite linear;
         }
 
@@ -137,7 +139,6 @@
                 <img src="image.png" alt="фото 1">
             </div>
             <h2>Ұлданай Берікқызы!</h2>
-            
         </div>
 
         <!-- Сцена 2 -->
@@ -153,7 +154,7 @@
             <div class="photo-wrap">
                 <img src="image3.png" alt="фото 3">
             </div>
-            <p>Яссаидың жырын</p>
+            <p>Яссауидың жырын</p>
             <p>Тудырған ұлы өлкенің</p>
         </div>
 
@@ -178,10 +179,11 @@
     </div>
 
     <script>
-        // Создание летающих сердечек
+        // Создание летающих символов
         function createBackground() {
             const bg = document.getElementById('bg-animation');
-            const symbols = ['❤', '❣', '14', '∞', 'LOVE'];
+            // Обновленный массив: убрали 14 и 8, добавили 3 и 13
+            const symbols = ['❤', '❣', '3', '13', '∞', 'LOVE']; 
             for (let i = 0; i < 40; i++) {
                 const span = document.createElement('span');
                 span.classList.add('bg-symbol');
@@ -200,7 +202,6 @@
         const totalScenes = 5;
 
         function startMagic() {
-            // Скрываем оверлей
             document.getElementById('start-overlay').style.opacity = '0';
             setTimeout(() => {
                 document.getElementById('start-overlay').style.display = 'none';
@@ -212,7 +213,6 @@
             const scene = document.getElementById('scene' + num);
             scene.classList.add('active');
 
-            // Время показа одной сцены (5000 мс = 5 секунд)
             setTimeout(() => {
                 if (num < totalScenes) {
                     scene.classList.remove('active');
@@ -221,7 +221,7 @@
                     setTimeout(() => {
                         scene.style.display = 'none';
                         showScene(num + 1);
-                    }, 1500); // время на исчезновение
+                    }, 1500); 
                 }
             }, 4000); 
         }
